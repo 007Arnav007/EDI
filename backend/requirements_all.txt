@@ -1,0 +1,52 @@
+# ---------------- CORE ML / AI STACK ----------------
+numpy==1.26.4
+scipy==1.12.0
+pandas==2.2.2
+scikit-learn==1.4.2
+transformers==4.39.3
+sentencepiece
+huggingface-hub
+diffusers==0.28.0
+
+# ---------------- DEEP LEARNING ----------------
+torch==2.2.2
+torchvision==0.17.2
+torchaudio==2.2.2
+
+# ---------------- COMPUTER VISION ----------------
+opencv-python==4.9.0.80
+mediapipe
+pillow
+tqdm
+
+# ---------------- 3D / RECONSTRUCTION ----------------
+open3d==0.18.0
+trimesh
+pyvista
+numpy-quaternion
+
+# ---------------- BACKEND / API ----------------
+fastapi==0.112.0
+uvicorn[standard]==0.30.0
+pydantic==2.6.4
+python-multipart
+
+# ---------------- DATABASE & STORAGE ----------------
+pymongo
+psycopg2-binary
+redis
+
+# ---------------- ANALYTICS & TRACKING ----------------
+posthog
+
+# ---------------- UTILITIES ----------------
+loguru
+requests
+pyyaml
+rich
+
+# ---------------- OPTIONAL TOOLS ----------------
+websockets
+python-socketio
+python-engineio
+

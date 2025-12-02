@@ -1,0 +1,21 @@
+{
+  "meta_quest": {
+    "primary_trigger": "select",
+    "grip": "grab",
+    "thumbstick": "teleport",
+    "hand_tracking": true,
+    "passthrough_support": true
+  },
+  "vision_pro": {
+    "primary_gesture": "tap",
+    "hand_tracking": true,
+    "gaze": true,
+    "controller": false
+  },
+  "hololens": {
+    "air_tap": "select",
+    "hand_tracking": true,
+    "voice_commands": ["select","open","close"]
+  }
+}
+ 

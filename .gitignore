@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Environment
+.env
+.env.local
+
+# Build
+dist/
+build/
+.next/
+out/
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python venv
+venv/
+.env/
+
+# Blender temp files
+*.blend1
+*.blend2
+*.blend@
+
+# Logs
+*.log
+logs/
+storage/logs/
+
+# Model outputs
+storage/models/
+storage/textures/
+storage/analytics/
+
+# Docker
+*.pid
+docker-data/
+

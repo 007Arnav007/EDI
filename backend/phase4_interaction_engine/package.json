@@ -1,0 +1,17 @@
+{
+  "name": "phase4-interaction-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node api/interaction_api.js",
+    "build": "echo \"No build step by default; bundle core modules into frontend via your bundler\""
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.13.0",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {}
+}
+ 

@@ -1,0 +1,12 @@
+fastapi==0.110.0
+uvicorn==0.22.0
+numpy==1.26.0
+Pillow==10.0.0
+opencv-python==4.9.0.74
+
+# Optional / GPU (install only in GPU-enabled environment)
+# torch==2.2.0+cu117
+# torchvision==0.17.0+cu117
+# nerfstudio==0.3.0
+# colmap (system-level dependency)
+ 

@@ -1,0 +1,21 @@
+version: "3.9"
+services:
+  api-gateway:
+    build: ./backend/phase6_integration/api_gateway
+    ports:
+      - "8000:8000"
+    depends_on:
+      - phase1
+      - phase2
+      - phase3
+      - phase4
+      - phase5
+
+  nginx:
+    build: ./backend/phase6_integration/nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - api-gateway
+      - frontend
+ 

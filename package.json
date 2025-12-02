@@ -1,0 +1,14 @@
+{
+  "name": "ai-arvr-marketing-generator",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend/nextjs-app",
+    "backend/phase4_interaction_engine"
+  ],
+  "scripts": {
+    "dev": "echo 'Use docker-compose up for dev mode'",
+    "test": "echo 'Tests executed inside each microservice'"
+  }
+}
+

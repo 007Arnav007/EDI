@@ -1,0 +1,39 @@
+# backend/phase6_integration/deployment/ci-cd.yml
+name: CI/CD - Build & Push
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Build backend images
+        run: |
+          docker build -t ai-arvr/api-gateway ./backend/phase6_integration/api_gateway
+          docker build -t ai-arvr/phase1 ./backend/phase1_input_understanding
+          docker build -t ai-arvr/phase2 ./backend/phase2_model_generation
+          docker build -t ai-arvr/phase3 ./backend/phase3_webpage_generator
+          docker build -t ai-arvr/phase4 ./backend/phase4_interaction_engine
+          docker build -t ai-arvr/phase5 ./backend/phase5_analytics_engine
+
+      - name: Push images (optional)
+        run: echo "Push images to registry step (configure secrets and registry)"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy step
+        run: echo "Deploy to target environment (Railway/Render/Vercel) - configure secrets"
+ 

@@ -1,0 +1,9 @@
+{
+  "routes": [
+    {"path": "/api/product/create", "service": "phase1", "target": "/generate_product_spec"},
+    {"path": "/api/model/generate", "service": "phase2", "target": "/3d/generate"},
+    {"path": "/api/webpage/build", "service": "phase3", "target": "/webpage/generate"},
+    {"path": "/api/analytics/*", "service": "phase5", "target": "/analytics/*"}
+  ]
+}
+ 

@@ -1,0 +1,110 @@
+version: "3.9"
+
+services:
+
+  # ----------------------------
+  # API GATEWAY (Phase 6)
+  # ----------------------------
+  api-gateway:
+    build: ./backend/api-gateway
+    ports:
+      - "8000:8000"
+    depends_on:
+      - phase1
+      - phase2
+      - phase3
+      - phase4
+      - phase5
+    environment:
+      - PHASE1_URL=http://phase1:8001
+      - PHASE2_URL=http://phase2:8002
+      - PHASE3_URL=http://phase3:8003
+      - PHASE4_URL=http://phase4:8004
+      - PHASE5_URL=http://phase5:8005
+
+  # ----------------------------
+  # BACKEND MICROSERVICES
+  # ----------------------------
+
+  phase1:
+    build: ./backend/phase1_input_understanding
+    ports:
+      - "8001:8001"
+
+  phase2:
+    build: ./backend/phase2_model_generation
+    runtime: nvidia
+    ports:
+      - "8002:8002"
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+
+  phase3:
+    build: ./backend/phase3_webpage_generator
+    ports:
+      - "8003:8003"
+
+  phase4:
+    build: ./backend/phase4_interaction_engine
+    ports:
+      - "8004:8004"
+
+  phase5:
+    build: ./backend/phase5_analytics_engine
+    ports:
+      - "8005:8005"
+    depends_on:
+      - mongo
+      - postgres
+      - redis
+
+  # ----------------------------
+  # DATABASES
+  # ----------------------------
+
+  mongo:
+    image: mongo:6
+    container_name: mongo
+    ports:
+      - "27017:27017"
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  # ----------------------------
+  # STORAGE
+  # ----------------------------
+
+  minio:
+    image: minio/minio
+    container_name: minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio123
+
+  # ----------------------------
+  # FRONTEND (Next.js)
+  # ----------------------------
+  frontend:
+    build: ./frontend/nextjs-app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-gateway
+
+ 
